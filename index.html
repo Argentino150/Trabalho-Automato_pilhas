@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Autômato de Pilha</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1> Simulador de Autômato de Pilha</h1>
+        <p class="subtitle">Validador de Linguagem Livre de Contexto</p>
+
+        <div class="grammar-box">
+            <h3> Gramática Livre de Contexto</h3>
+            <p>
+                S → aD | cC<br>
+                C → c<br>
+                B → b<br>
+                D → aDB | cCB
+            </p>
+        </div>
+
+        <div class="test-cases">
+            <h4>Casos de Teste</h4>
+            <p>
+                • "aaaccbbb" deve ser <strong>ACEITA</strong><br>
+                • "abc" deve ser <strong>REJEITADA</strong>
+            </p>
+        </div>
+
+        <div class="input-section">
+            <div class="input-group">
+                <input type="text" id="inputWord" placeholder="Digite a palavra (ex: aaaccbbb)" />
+                <button onclick="simular()">Simular</button>
+            </div>
+        </div>
+
+        <div id="result" class="result"></div>
+
+        <div id="executionTableContainer" class="execution-table hidden">
+            <h3 style="margin-bottom: 15px; color: #333;"> Tabela de Execução</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Passo</th>
+                        <th>Estado Atual</th>
+                        <th>Entrada Restante</th>
+                        <th>Conteúdo da Pilha</th>
+                        <th>Transição/Regra Usada</th>
+                    </tr>
+                </thead>
+                <tbody id="executionTableBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
